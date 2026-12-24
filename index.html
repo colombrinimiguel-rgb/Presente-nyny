@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fff0f5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Para Nycolle 🤍 – Feliz Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --rose: #e891a8;
+      --rose-deep: #d46b8a;
+      --rose-soft: #f8d4de;
+      --text: #4a2f3a;
+      --muted: #9a7080;
+      --gold: #c9a06c;
+      --shadow: 0 8px 32px rgba(212, 107, 138, 0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 10%, rgba(248, 212, 222, 0.7) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(255, 230, 240, 0.6) 0%, transparent 45%),
+        linear-gradient(180deg, #fff8fa 0%, #fff0f5 50%, #ffe8f0 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart {
+      position: absolute;
+      opacity: 0.2;
+      animation: floatHeart linear infinite;
+      color: var(--rose);
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.6); opacity: 0; }
+      10% { opacity: 0.28; }
+      90% { opacity: 0.12; }
+      100% { transform: translateY(-10vh) rotate(25deg) scale(1); opacity: 0; }
+    }
+    #intro {
+      position: fixed; inset: 0;
+      background: linear-gradient(165deg, #fff5f8 0%, #ffe4ec 40%, #ffd6e4 100%);
+      z-index: 1000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem 1.5rem;
+      transition: opacity 1s ease, visibility 1s;
+    }
+    #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-emoji { font-size: 4rem; margin-bottom: 1.3rem; animation: softPulse 2.4s ease-in-out infinite; }
+    @keyframes softPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 9.5vw, 3.6rem);
+      font-weight: 600; color: var(--text); line-height: 1.15; margin-bottom: 0.9rem;
+    }
+    .intro-sub { font-size: 1.2rem; color: var(--muted); font-weight: 400; margin-bottom: 2.8rem; max-width: 310px; line-height: 1.5; }
+    .btn-start {
+      background: linear-gradient(135deg, var(--rose-deep), #c45a7a);
+      color: white; border: none; padding: 1.2rem 2.7rem; border-radius: 999px;
+      font-size: 1.2rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(212, 107, 138, 0.35);
+      display: flex; align-items: center; gap: 0.7rem; font-family: 'Nunito', sans-serif;
+    }
+    .btn-start:active { transform: scale(0.96); }
+    .music-bar {
+      position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+      z-index: 100; background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(232, 145, 168, 0.28); border-radius: 999px;
+      padding: 0.7rem 1.15rem 0.7rem 0.8rem; display: flex; align-items: center; gap: 0.8rem;
+      box-shadow: 0 12px 40px rgba(212, 107, 138, 0.2); max-width: calc(100vw - 1.6rem);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .music-bar.hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(24px); }
+    .music-btn {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-deep), #c45a7a);
+      border: none; color: white; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 14px rgba(212, 107, 138, 0.3);
+    }
+    .music-btn:active { transform: scale(0.94); }
+    .music-info { overflow: hidden; min-width: 0; flex: 1; }
+    .music-title { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+    .music-artist { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+    .music-next { background: transparent; border: none; color: var(--rose-deep); font-size: 1.3rem; padding: 0.35rem; cursor: pointer; opacity: 0.9; line-height: 1; }
+    main { position: relative; z-index: 2; padding-bottom: 7.5rem; }
+    section { padding: 4rem 1.55rem; max-width: 540px; margin: 0 auto; }
+    .section-label { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 0.9rem; font-weight: 600; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.25rem, 8vw, 2.85rem); font-weight: 600; color: var(--text); margin-bottom: 1.6rem; line-height: 1.22; }
+    p { font-size: 1.22rem; color: var(--text); font-weight: 400; margin-bottom: 1.3rem; line-height: 1.72; }
+    .highlight { color: var(--rose-deep); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.22em; font-weight: 500; }
+    .hero {
+      min-height: 90dvh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 3rem 1.5rem 5.5rem; position: relative;
+    }
+    .hero-date { font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 12vw, 4.2rem); font-weight: 600; color: var(--text); line-height: 1.12; margin-bottom: 1.3rem; }
+    .hero-from { font-size: 1.25rem; color: var(--muted); font-weight: 400; margin-bottom: 2.8rem; }
+    .scroll-hint { position: absolute; bottom: 2.4rem; left: 50%; transform: translateX(-50%); font-size: 0.95rem; color: var(--muted); letter-spacing: 0.06em; animation: bounce 2.2s infinite; font-weight: 500; }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    .story-card {
+      background: var(--card); border-radius: 1.5rem; padding: 1.85rem 1.6rem; margin-bottom: 1.4rem;
+      box-shadow: var(--shadow); border: 1px solid rgba(232, 145, 168, 0.14); position: relative; overflow: hidden;
+    }
+    .story-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: linear-gradient(to bottom, var(--rose), var(--rose-soft)); border-radius: 4px 0 0 4px;
+    }
+    .story-date { font-size: 0.92rem; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 0.65rem; font-weight: 600; }
+    .story-card p { margin-bottom: 0; font-size: 1.18rem; }
+    .quote-wrap { padding: 0.5rem 0; }
+    .quote {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-style: italic; color: var(--text);
+      text-align: center; padding: 2.4rem 1.4rem; position: relative; line-height: 1.45;
+      background: var(--card); border-radius: 1.6rem; box-shadow: var(--shadow);
+    }
+    .quote::before {
+      content: '"'; font-size: 5rem; color: var(--rose-soft); position: absolute; top: 0.1rem; left: 1.1rem;
+      font-family: Georgia, serif; line-height: 1;
+    }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.7rem; }
+    .gallery-item {
+      position: relative; border-radius: 1.2rem; overflow: hidden; aspect-ratio: 3/4;
+      background: var(--rose-soft); box-shadow: 0 6px 22px rgba(212, 107, 138, 0.14);
+    }
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/11; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .gallery-item:active img { transform: scale(1.05); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 2.2rem 0.8rem 0.8rem;
+      background: linear-gradient(to top, rgba(74, 47, 58, 0.78), transparent);
+      font-size: 0.88rem; color: #fff; text-align: center; font-weight: 500;
+    }
+    .reasons { list-style: none; margin-top: 0.4rem; }
+    .reasons li {
+      padding: 1.35rem 0; border-bottom: 1px solid rgba(232, 145, 168, 0.2);
+      display: flex; gap: 1.1rem; align-items: flex-start; font-size: 1.18rem; font-weight: 400;
+    }
+    .reasons li:last-child { border-bottom: none; }
+    .reason-num {
+      font-family: 'Cormorant Garamond', serif; color: var(--rose-deep); font-size: 1.4rem;
+      min-width: 1.9rem; font-weight: 600; padding-top: 0.1rem;
+    }
+    .xmas-box {
+      background: linear-gradient(160deg, #fff 0%, #fff5f8 100%);
+      border: 1.5px solid rgba(201, 160, 108, 0.32); border-radius: 1.7rem;
+      padding: 2.4rem 1.7rem; text-align: center; margin-top: 1rem; box-shadow: var(--shadow);
+    }
+    .xmas-box .stars { font-size: 1.6rem; margin-bottom: 1.2rem; letter-spacing: 0.5rem; color: var(--gold); }
+    .xmas-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1.3rem; font-weight: 600; }
+    .xmas-box p { font-size: 1.18rem; }
+    .letter {
+      background: var(--card); border-radius: 1.6rem; padding: 2.4rem 1.7rem;
+      box-shadow: var(--shadow); border: 1px solid rgba(232, 145, 168, 0.16);
+    }
+    .letter p { font-size: 1.2rem; margin-bottom: 1.35rem; }
+    .letter .big-love {
+      text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem;
+      color: var(--rose-deep); margin: 2rem 0; font-weight: 500; line-height: 1.4;
+    }
+    .letter .signature {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: var(--rose-deep);
+      text-align: right; margin-top: 2.2rem; font-style: italic; font-weight: 500;
+    }
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .divider { width: 60px; height: 3px; background: linear-gradient(to right, transparent, var(--rose), transparent); margin: 0 auto 2.3rem; border-radius: 2px; }
+    footer { text-align: center; padding: 2.5rem 1.5rem 6.5rem; color: var(--muted); font-size: 1rem; font-weight: 400; }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(74, 47, 58, 0.93); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 0.9rem; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .lightbox-close {
+      position: absolute; top: 1.3rem; right: 1.3rem; background: rgba(255,255,255,0.22);
+      border: none; color: white; width: 46px; height: 46px; border-radius: 50%;
+      font-size: 1.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div id="intro">
+    <div class="intro-emoji">🤍</div>
+    <h1 class="intro-title">Feliz Natal,<br>Minha Bo</h1>
+    <p class="intro-sub">Um presentinho feito só pra você, com todo o carinho do mundo.</p>
+    <button class="btn-start" id="btnStart">
+      <span>Abrir com carinho</span>
+      <span style="font-size:1.35rem">♡</span>
+    </button>
+  </div>
+
+  <div class="music-bar hidden" id="musicBar">
+    <button class="music-btn" id="playBtn" aria-label="Play">
+      <svg id="iconPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="iconPause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <div class="music-info">
+      <div class="music-title" id="trackTitle">Birds of a Feather</div>
+      <div class="music-artist" id="trackArtist">Billie Eilish</div>
+    </div>
+    <button class="music-next" id="nextBtn" title="Próxima">⏭</button>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <main id="mainContent" style="visibility:hidden;">
+    <section class="hero">
+      <div class="hero-date">24 de dezembro de 2026</div>
+      <h1>Para a<br>mulher da<br>minha vida</h1>
+      <p class="hero-from">com todo o amor que cabe no peito de Will ♡</p>
+      <div class="scroll-hint">deslize com carinho ↓</div>
+    </section>
+
+    <section>
+      <div class="section-label reveal">Nossa história</div>
+      <h2 class="reveal">Do “quem é?” até “eu quero”</h2>
+      <div class="divider reveal"></div>
+      <div class="story-card reveal">
+        <div class="story-date">29 de junho de 2026</div>
+        <p>Você apareceu. Eu perguntei “quem é?” e no fundo já sabia a resposta que eu queria ouvir: <span class="highlight">o amor da minha vida</span>.</p>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-date">Ainda no mesmo dia</div>
+        <p>Eu disse que genuinamente estava gostando de você. Que conversava e me pegava sorrindo pro celular. Você respondeu com um “eu quero” que mudou tudo.</p>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-date">A pergunta</div>
+        <p>“Quer ser minha primeira namorada, meu amor?”<br>E você, com a coragem e a doçura que só você tem, disse: <span class="highlight">Eu quero</span>.</p>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-date">Desde então</div>
+        <p>Você virou Minha Bo. Eu virei seu. A gente prometeu cuidar um do outro. E tem cumprido, mesmo quando a distância dói.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="quote-wrap reveal">
+        <div class="quote">Eu só quero te abraçar e cuidar de você.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label reveal">Nossos momentos</div>
+      <h2 class="reveal">Pedacinhos de nós</h2>
+      <p class="reveal" style="color:var(--muted);font-size:1.1rem;">Toque em qualquer foto para ver maior ♡</p>
+      <div class="gallery">
+        <div class="gallery-item wide reveal" data-full="imgs/beach-kiss.jpg"><img src="imgs/beach-kiss.jpg" alt="Beijo na praia" loading="lazy" /><div class="gallery-caption">Praia, sol e eu te beijando</div></div>
+        <div class="gallery-item reveal" data-full="imgs/beach-sunset.jpg"><img src="imgs/beach-sunset.jpg" alt="Pôr do sol" loading="lazy" /><div class="gallery-caption">Pôr do sol + língua de fora</div></div>
+        <div class="gallery-item reveal" data-full="imgs/beach-kiss2.jpg"><img src="imgs/beach-kiss2.jpg" alt="Beijo" loading="lazy" /><div class="gallery-caption">Mais um beijo que eu guardo</div></div>
+        <div class="gallery-item wide reveal" data-full="imgs/shopping.jpg"><img src="imgs/shopping.jpg" alt="Shopping" loading="lazy" /><div class="gallery-caption">Shopping e o casal mais fofo</div></div>
+        <div class="gallery-item reveal" data-full="imgs/bus.jpg"><img src="imgs/bus.jpg" alt="Ônibus" loading="lazy" /><div class="gallery-caption">No ônibus, juntinhos</div></div>
+        <div class="gallery-item reveal" data-full="imgs/outdoor-smile.jpg"><img src="imgs/outdoor-smile.jpg" alt="Sorriso" loading="lazy" /><div class="gallery-caption">Seu sorriso no sol</div></div>
+        <div class="gallery-item reveal" data-full="imgs/kitchen.jpg"><img src="imgs/kitchen.jpg" alt="Cozinha" loading="lazy" /><div class="gallery-caption">Olhares que dizem tudo</div></div>
+        <div class="gallery-item reveal" data-full="imgs/night-kiss.jpg"><img src="imgs/night-kiss.jpg" alt="Beijo de noite" loading="lazy" /><div class="gallery-caption">Noite e beijinho</div></div>
+        <div class="gallery-item reveal" data-full="imgs/close-pout.jpg"><img src="imgs/close-pout.jpg" alt="Beicinho" loading="lazy" /><div class="gallery-caption">Beicinho sincronizado</div></div>
+        <div class="gallery-item reveal" data-full="imgs/tongue1.jpg"><img src="imgs/tongue1.jpg" alt="Língua" loading="lazy" /><div class="gallery-caption">A gente sendo a gente</div></div>
+        <div class="gallery-item reveal" data-full="imgs/wet-hair.jpg"><img src="imgs/wet-hair.jpg" alt="Cabelo molhado" loading="lazy" /><div class="gallery-caption">Cabelo molhado + carinho</div></div>
+        <div class="gallery-item reveal" data-full="imgs/bed-smile.jpg"><img src="imgs/bed-smile.jpg" alt="Na cama" loading="lazy" /><div class="gallery-caption">Seu jeito de olhar pra mim</div></div>
+        <div class="gallery-item reveal" data-full="imgs/bed-close.jpg"><img src="imgs/bed-close.jpg" alt="Deitados" loading="lazy" /><div class="gallery-caption">Cabeça no meu peito</div></div>
+        <div class="gallery-item reveal" data-full="imgs/blue-shirt.jpg"><img src="imgs/blue-shirt.jpg" alt="Camisa azul" loading="lazy" /><div class="gallery-caption">Mais um momento só nosso</div></div>
+        <div class="gallery-item reveal" data-full="imgs/headset.jpg"><img src="imgs/headset.jpg" alt="Headset" loading="lazy" /><div class="gallery-caption">Sorriso que me desarma</div></div>
+        <div class="gallery-item reveal" data-full="imgs/playful-mouth.jpg"><img src="imgs/playful-mouth.jpg" alt="Brincadeira" loading="lazy" /><div class="gallery-caption">Ridículos e felizes juntos</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label reveal">Verdades</div>
+      <h2 class="reveal">Por que eu te amo</h2>
+      <div class="divider reveal"></div>
+      <ul class="reasons">
+        <li class="reveal"><span class="reason-num">01</span><span>Porque você me faz sorrir pro celular sem nem perceber.</span></li>
+        <li class="reveal"><span class="reason-num">02</span><span>Porque você é fofa, simpática, linda e gosta de várias coisas que eu gosto também.</span></li>
+        <li class="reveal"><span class="reason-num">03</span><span>Porque você me deixa ser seu e de mais ninguém.</span></li>
+        <li class="reveal"><span class="reason-num">04</span><span>Porque você prometeu cuidar de mim e eu prometi cuidar de você — e a gente está cumprindo.</span></li>
+        <li class="reveal"><span class="reason-num">05</span><span>Porque mesmo longe você continua sendo meu porto seguro.</span></li>
+        <li class="reveal"><span class="reason-num">06</span><span>Porque você é a garota dos meus sonhos. Juro pra ti.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-label reveal">Neste Natal</div>
+      <h2 class="reveal">Mesmo longe</h2>
+      <div class="xmas-box reveal">
+        <div class="stars">✦ ✧ ✦</div>
+        <h3>Feliz Natal, meu amor</h3>
+        <p style="margin-bottom:1.2rem;">Eu queria tanto passar esse Natal e o Ano Novo do seu lado. Queria acordar com você, fazer besteira, rir, abraçar e dormir juntinho.</p>
+        <p style="margin-bottom:0;">Mas enquanto a gente ainda não consegue, eu te mando isso: um pedaço do meu coração em forma de site, com as fotos que a gente fez, as palavras que a gente disse e o amor que não diminui nem um milímetro pela distância.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label reveal">Uma carta</div>
+      <h2 class="reveal">Pra você ler com calma</h2>
+      <div class="letter reveal">
+        <p>Nycolle,</p>
+        <p>Desde o dia em que te chamei de amor da minha vida (mesmo ainda sem saber se você gostava de mim), eu não parei de te escolher.</p>
+        <p>Você é a primeira namorada que eu tive e a única que eu quero ter. Você é Minha Bo. Minha princesa. Meu bebê. A pessoa que me faz querer ser melhor e ao mesmo tempo me aceita do jeito que eu sou.</p>
+        <p>Eu sei que esses dias têm sido pesados. Eu sei que a distância dói. Mas eu preciso que você saiba uma coisa com toda a certeza do mundo:</p>
+        <p class="big-love">Eu te amo.<br>Muito. Demais. E de verdade.</p>
+        <p>Quando você voltar, a gente vai ter nossa vidinha. Academia, praia, casa, abraço, filme, beijo, tudo. Eu vou estar aqui. Sempre.</p>
+        <p>Obrigado por existir. Obrigado por me escolher de volta. Obrigado por ser a mulher que você é.</p>
+        <p>Feliz Natal, Minha Bo. 🤍</p>
+        <div class="signature">Com todo o meu amor,<br>Will</div>
+      </div>
+    </section>
+
+    <footer class="reveal">Feito com muito carinho só pra você · Natal 2026 ♡</footer>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartsEl = document.getElementById('hearts');
+    const symbols = ['♡', '♥', '❥', '💕'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = symbols[i % symbols.length];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (13 + Math.random() * 18) + 'px';
+      h.style.animationDuration = (13 + Math.random() * 18) + 's';
+      h.style.animationDelay = (Math.random() * 14) + 's';
+      heartsEl.appendChild(h);
+    }
+
+    // Intro
+    const intro = document.getElementById('intro');
+    const btnStart = document.getElementById('btnStart');
+    const mainContent = document.getElementById('mainContent');
+    const musicBar = document.getElementById('musicBar');
+
+    btnStart.addEventListener('click', () => {
+      intro.classList.add('hide');
+      mainContent.style.visibility = 'visible';
+      musicBar.classList.remove('hidden');
+      setTimeout(checkReveals, 400);
+    });
+
+    // ========== LOCAL AUDIO PLAYER ==========
+    const playlist = [
+      { src: 'music/birds-of-a-feather.mp3', title: 'Birds of a Feather' },
+      { src: 'music/i-love-you.mp3', title: 'i love you' },
+      { src: 'music/wildflower.mp3', title: 'WILDFLOWER' },
+      { src: 'music/lovely.mp3', title: 'lovely' },
+      { src: 'music/ocean-eyes.mp3', title: 'ocean eyes' },
+      { src: 'music/ocean-eyes-acoustic.mp3', title: 'ocean eyes (acoustic)' }
+    ];
+
+    let current = 0;
+    const audio = document.getElementById('audioPlayer');
+    let isPlaying = false;
+
+    function loadTrack(index) {
+      current = index;
+      document.getElementById('trackTitle').textContent = playlist[current].title;
+      document.getElementById('trackArtist').textContent = 'Billie Eilish';
+      audio.src = playlist[current].src;
+      audio.load();
+    }
+
+    function updateIcon(playing) {
+      document.getElementById('iconPlay').style.display = playing ? 'none' : 'block';
+      document.getElementById('iconPause').style.display = playing ? 'block' : 'none';
+    }
+
+    function togglePlay() {
+      if (!audio.src) loadTrack(0);
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Autoplay blocked or error – still update UI
+            isPlaying = false;
+            updateIcon(false);
+          });
+        }
+      }
+    }
+
+    function nextTrack() {
+      current = (current + 1) % playlist.length;
+      loadTrack(current);
+      if (isPlaying) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    audio.addEventListener('play', () => { isPlaying = true; updateIcon(true); });
+    audio.addEventListener('pause', () => { isPlaying = false; updateIcon(false); });
+    audio.addEventListener('ended', nextTrack);
+    audio.addEventListener('error', () => {
+      console.log('Erro ao carregar faixa, tentando próxima...');
+      nextTrack();
+    });
+
+    // Preload first track
+    loadTrack(0);
+
+    document.getElementById('playBtn').addEventListener('click', togglePlay);
+    document.getElementById('nextBtn').addEventListener('click', nextTrack);
+
+    // Reveal on scroll
+    function checkReveals() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 40) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', checkReveals, { passive: true });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.getAttribute('data-full') || item.querySelector('img').src;
+        lightbox.classList.add('active');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+  </script>
+</body>
+</html>
